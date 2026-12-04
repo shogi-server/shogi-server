@@ -28,6 +28,10 @@ test-time-run:
 image-build:
 	docker build -t shogiserver/shogiserver:latest .
 
+.PHONY: test-docker
+test-docker: image-build
+	sh test/docker-smoke.sh shogiserver/shogiserver:latest
+
 .PHONY: clean
 clean:
 	-rm -rf doc

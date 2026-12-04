@@ -13,15 +13,14 @@ for computer shogi programs to play games.
 
 Ruby 3.2 or later
 
-Ruby 3.4.13 is supported. Executable scripts use the `ruby` selected by `PATH`.
+Ruby 4.0.10 or later is supported. Executable scripts use the `ruby` selected by `PATH`.
 Install the server dependencies with that Ruby:
 
 ```sh
-$ gem install webrick getoptlong nkf observer
+$ gem install webrick getoptlong nkf observer logger ostruct pstore
 ```
 
-`getoptlong`, `nkf`, and `observer` must also be declared in the Gemfile
-when using Bundler with Ruby 3.4.
+Run `bundle install` if you use Bundler.
 
 For Debian,
 
@@ -62,13 +61,16 @@ See others written in the 'shogi-server' file.
 
 ## Docker
 
-The repo includes a Dockerfile that installs Ruby and dependencies on Debian Trixie.
+The Dockerfile uses Ruby 4.0.10 on Debian Trixie.
 The server runs on port 4081 by default; logs go to `/logs`.
 
 ```sh
 $ docker build -t shogiserver/shogiserver:latest .
 $ docker run -p 4081:4081 shogiserver/shogiserver:latest
 ```
+
+Run `make test-docker` to build the image, test CSA login and logout
+through a Docker-published port, and verify that `mk_rate` produces ratings.
 
 Environment variables:
 
@@ -86,7 +88,7 @@ See documents at the head of each source file.
 - mk_html
 - showgame
 
-On Ruby 3.4, `mk_rate` needs a Ruby-3-compatible build of the GSL binding
+On Ruby 4.0, `mk_rate` needs a compatible build of the GSL binding
 (such as the Debian-patched source). The unpatched `gsl` 2.1.0.3 gem fails
 to compile. Build native gems with the same Ruby used to run these tools;
 a distribution's `ruby-gsl` package cannot be reused with Homebrew Ruby.

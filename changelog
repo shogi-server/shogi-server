@@ -1,5 +1,27 @@
 2026-12-04  Daigo Moriwaki <101983+daigo@users.noreply.github.com>
 
+	* Ruby 4.0.10 compatibility.
+	* After installing Ruby 4.0.10, verify the version with ruby -v.
+	  Install the server gems with that Ruby by running
+	  gem install webrick getoptlong nkf observer logger ostruct pstore
+	  or run bundle install if you use Bundler. A C compiler
+	  and make are needed if nkf is built from source.
+	* For mk_rate and its tests, run gem install rgl and rebuild
+	  the Debian-patched GSL gem with Ruby 4.0.10 and the GSL
+	  development libraries installed (libgsl-dev on Debian).
+	  With Debian source repositories enabled, run apt-get source
+	  ruby-gsl. From the extracted source, run git init and
+	  git add lib ext COPYING README.md to populate the gemspec's
+	  file list. Run gem build gsl.gemspec, then run
+	  gem install --local gsl-2.1.0.3.gem.
+	* Install test-unit with gem install test-unit if your Ruby
+	  distribution does not include it.
+	* [Docker] Rebuild with make image-build. The image compiles
+	  the patched GSL binding with the same Ruby as the server.
+	  Run make test-docker to verify CSA login, logout, and mk_rate.
+
+2026-12-04  Daigo Moriwaki <101983+daigo@users.noreply.github.com>
+
 	* Ruby 3.4.13 compatibility.
 	* [scripts] Use /usr/bin/env ruby so the server and tools run
 	  with the Ruby selected by PATH.

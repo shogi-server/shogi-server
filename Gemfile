@@ -8,11 +8,13 @@ ruby '>= 3.2.3'
 # in Ruby 3.0 and is now distributed as a gem.
 gem 'webrick'
 
-# These libraries became bundled gems in Ruby 3.4. Declare them explicitly
-# so they remain available when running through Bundler.
+# Bundled gems used by the server under Ruby 3.4 and Ruby 4.0.
 gem 'getoptlong'
 gem 'nkf'
 gem 'observer'
+gem 'logger'
+gem 'ostruct'
+gem 'pstore'
 
 # Beyond these gems, the core server relies only on the standard library.
 #
