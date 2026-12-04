@@ -8,8 +8,13 @@ ruby '>= 3.2.3'
 # in Ruby 3.0 and is now distributed as a gem.
 gem 'webrick'
 
-# Beyond webrick, the core `shogi-server` binary and everything under
-# `shogi_server/` rely only on the standard library.
+# These libraries became bundled gems in Ruby 3.4. Declare them explicitly
+# so they remain available when running through Bundler.
+gem 'getoptlong'
+gem 'nkf'
+gem 'observer'
+
+# Beyond these gems, the core server relies only on the standard library.
 #
 # The following are needed only if you run the corresponding auxiliary
 # scripts; install them ad-hoc rather than burdening every deployment:

@@ -1,4 +1,4 @@
-#!/usr/bin/ruby
+#!/usr/bin/env ruby
 # == Synopsis
 #
 # This program corrects illegal lines introduced by the #14635 bug.

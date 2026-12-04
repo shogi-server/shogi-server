@@ -1,4 +1,4 @@
-#!/usr/bin/ruby
+#!/usr/bin/env ruby
 # This program filters CSA files. For example, if you want only CSA files
 # played by GPS vs Bonanza,
 #   $ ./csa-filter.rb --players gps-l,bonanza some_dir

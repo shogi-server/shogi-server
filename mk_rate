@@ -1,4 +1,4 @@
-#!/usr/bin/ruby
+#!/usr/bin/env ruby
 # $Id$
 #
 # Author:: Daigo Moriwaki
@@ -509,7 +509,7 @@ class WinLossMatrix
       copied_cols << row
     end
     if copied_cols.size == 0
-      new_matrix = GSL::Matrix.new
+      new_matrix = GSL::Matrix.alloc(0, 0)
     else
       new_matrix = GSL::Matrix[*copied_cols]
     end

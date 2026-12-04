@@ -92,6 +92,14 @@ class TestWinLossMatrix < Test::Unit::TestCase
     assert_equal(GSL::Matrix[[0]], result.matrix)
   end
 
+  def test_delete_all_rows
+    $deleted = []
+    result = @matrix.delete_rows([0, 1, 2])
+    assert_equal([], result.keys)
+    assert_equal(0, result.matrix.size1)
+    assert_equal(0, result.matrix.size2)
+  end
+
   def test_connected_subsets
     array = %w!
       0  0  0  0  0  2  9 74  0  0  0

@@ -1,4 +1,4 @@
-#!/usr/bin/ruby
+#!/usr/bin/env ruby
 # This program shows statistics of CSA kifu files like following: 
 #   - Monthly #games and #players
 #   - Game results

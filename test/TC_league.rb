@@ -1,5 +1,6 @@
 require 'test/unit'
 require 'fileutils'
+require 'tmpdir'
 require_relative '../shogi_server'
 require_relative '../shogi_server/player'
 require_relative '../shogi_server/league'
@@ -50,6 +51,22 @@ class TestPersistent < Test::Unit::TestCase
     persistent = ShogiServer::League::Persistent.new(filename)
     players = persistent.get_players
     assert_equal(players.size, 295)
+  end
+
+  def test_rating_timestamp_round_trip
+    Dir.mktmpdir do |dir|
+      filename = File.join(dir, 'players.yaml')
+      timestamp = Time.utc(2026, 1, 2, 3, 4, 5)
+      File.write(filename, YAML.dump('players' => {
+        0 => {'engine+id' => {'name' => 'engine', 'last_modified' => timestamp}}
+      }))
+
+      2.times do
+        players = ShogiServer::League::Persistent.new(filename).get_players
+        assert_equal(1, players.size)
+        assert_equal(timestamp, players.first.modified_at)
+      end
+    end
   end
 end
 

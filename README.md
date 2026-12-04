@@ -13,6 +13,16 @@ for computer shogi programs to play games.
 
 Ruby 3.2 or later
 
+Ruby 3.4.13 is supported. Executable scripts use the `ruby` selected by `PATH`.
+Install the server dependencies with that Ruby:
+
+```sh
+$ gem install webrick getoptlong nkf observer
+```
+
+`getoptlong`, `nkf`, and `observer` must also be declared in the Gemfile
+when using Bundler with Ruby 3.4.
+
 For Debian,
 
 ```sh
@@ -75,6 +85,11 @@ See documents at the head of each source file.
 - mk_rate
 - mk_html
 - showgame
+
+On Ruby 3.4, `mk_rate` needs a Ruby-3-compatible build of the GSL binding
+(such as the Debian-patched source). The unpatched `gsl` 2.1.0.3 gem fails
+to compile. Build native gems with the same Ruby used to run these tools;
+a distribution's `ruby-gsl` package cannot be reused with Homebrew Ruby.
 
 ## Tests
 

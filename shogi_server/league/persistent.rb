@@ -28,8 +28,16 @@ class League
   # TODO Such data should be facoted out to another file
   #
   class Persistent
+    # Rating files contain timestamps. Psych 5's YAML::Store only permits
+    # Symbol by default, so allow Time explicitly when reading this schema.
+    class RatingStore < YAML::Store
+      def load(content)
+        YAML.safe_load(content, permitted_classes: [Symbol, Time], aliases: true) || {}
+      end
+    end
+
     def initialize(filename)
-      @db = YAML::Store.new(filename)
+      @db = RatingStore.new(filename)
       @db.transaction do |pstore|
         @db['players'] ||= Hash.new
       end

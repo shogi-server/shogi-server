@@ -1,3 +1,20 @@
+2026-12-04  Daigo Moriwaki <101983+daigo@users.noreply.github.com>
+
+	* Ruby 3.4.13 compatibility.
+	* [scripts] Use /usr/bin/env ruby so the server and tools run
+	  with the Ruby selected by PATH.
+	* [Gemfile] Declare getoptlong, nkf, and observer explicitly;
+	  Ruby 3.4 distributes them as bundled gems.
+	* [shogi_server/league/persistent] Permit Time values when
+	  loading rating files through YAML::Store with Psych 5.
+	* [mk_rate] Use GSL::Matrix.alloc(0, 0) for an empty matrix;
+	  compatible GSL bindings no longer provide the default allocator.
+	* [test] Add regression tests for rating timestamp round trips
+	  and deleting all rows from a rating matrix. Verify both server
+	  test suites on Homebrew Ruby 3.4.13.
+	* [README] Document Ruby 3.4 dependencies and the requirement
+	  for a compatible GSL binding built with the selected Ruby.
+
 2026-04-18  Daigo Moriwaki <101983+daigo@users.noreply.github.com>
 
 	* [test] Run each test file in its own Ruby interpreter.
